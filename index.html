@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caricamento Documenti</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+</head>
+<body class="has-background-light">
+  <section class="section">
+    <div class="container">
+      <div class="box">
+        <h1 class="title is-5 has-text-centered">
+          TECNinsegnare italiano L2<br>Caricamento Documenti
+        </h1>
+        <p class="subtitle is-6 has-text-centered" id="nomeUtente"></p>
+      </div>
+
+      <div class="box">
+        <div class="field">
+          <label class="label">Documento di Identità (Fronte) *</label>
+          <input class="input" type="file" id="doc1" required>
+        </div>
+        <div class="field mt-4">
+          <label class="label">Documento di Identità (Retro)</label>
+          <input class="input" type="file" id="doc2">
+        </div>
+        <div class="field mt-4">
+          <label class="label">Ricevuta di Pagamento *</label>
+          <input class="input" type="file" id="doc3" required>
+        </div>
+        <div class="field mt-5">
+          <button class="button is-info is-fullwidth">Invia documenti</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get('nome') || '';
+    const cognome = params.get('cognome') || '';
+    if (nome || cognome) {
+      document.getElementById('nomeUtente').textContent = 'Gentile ' + cognome + ' ' + nome;
+    }
+  </script>
+</body>
+</html>
