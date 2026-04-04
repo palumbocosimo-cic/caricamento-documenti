@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Caricamento Documenti</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body class="has-background-light">
   <section class="section">
@@ -15,7 +16,6 @@
         </h1>
         <p class="subtitle is-6 has-text-centered" id="nomeUtente"></p>
       </div>
-
       <div class="box">
         <div class="field">
           <label class="label">Documento di Identità (Fronte) *</label>
@@ -30,18 +30,37 @@
           <input class="input" type="file" id="doc3" required>
         </div>
         <div class="field mt-5">
-          <button class="button is-info is-fullwidth">Invia documenti</button>
+          <button class="button is-info is-fullwidth" onclick="inviaDocumenti()">Invia documenti</button>
         </div>
+        <p id="messaggio" class="mt-3 has-text-centered"></p>
       </div>
     </div>
   </section>
-
   <script>
+    emailjs.init("_PWv26ZA2ekcaCn9G");
     const params = new URLSearchParams(window.location.search);
     const nome = params.get('nome') || '';
     const cognome = params.get('cognome') || '';
+    const cf = params.get('cf') || '';
+    const email = params.get('email') || '';
     if (nome || cognome) {
       document.getElementById('nomeUtente').textContent = 'Gentile ' + cognome + ' ' + nome;
+    }
+    function inviaDocumenti() {
+      const templateParams = {
+        nome: nome,
+        cognome: cognome,
+        cf: cf,
+        email: email
+      };
+      emailjs.send("service_0loj6yp", "template_7qaf5yi", templateParams)
+        .then(function() {
+          document.getElementById('messaggio').textContent = 'Documenti inviati con successo!';
+          document.getElementById('messaggio').className = 'mt-3 has-text-centered has-text-success';
+        }, function(error) {
+          document.getElementById('messaggio').textContent = 'Errore nell invio. Riprova.';
+          document.getElementById('messaggio').className = 'mt-3 has-text-centered has-text-danger';
+        });
     }
   </script>
 </body>
